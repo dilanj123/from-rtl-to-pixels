@@ -2,7 +2,7 @@
 
 - No physical FPGA board demonstration or physical throughput measurement.
 - Routed timing uses a virtual ECP5 LFE5U-45F / CABGA381 / speed-6 target.
-- Timing comparison is single-seed (seed 1), with a 5 MHz clean/fail grid; it is not statistically robust multi-seed Fmax characterization.
+- Controlled A/B timing comparison is single-seed (seed 1), with a 5 MHz clean/fail grid. A five-seed re-route of B with newer tools (22 Dec 2026, see docs/TIMING.md) passes 60 and 65 MHz on all seeds, but A was not re-measured in that run, so it is not a controlled multi-seed A/B characterization.
 - Selected formal verification covers targeted protocol/control properties; no whole-accelerator formal proof is claimed.
 - Formal coverage is limited to recorded module elaborations/configurations.
 - Image dimensions are compile-time parameters; runtime dimensions are unsupported.

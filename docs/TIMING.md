@@ -60,3 +60,16 @@ throughput measurement.
 
 The older A-only sample and its script history remain preserved as historical
 evidence; the corrected controlled comparison is the current A/B result.
+
+## Multi-seed re-route (22 Dec 2026)
+
+Architecture B was re-synthesised and re-routed with OSS CAD Suite
+2026-12-12 (Yosys 0.71+243, nextpnr-ecp5 0.11.1) on the same virtual
+LFE5U-45F / CABGA381 / speed-6 target, seeds 1, 7, 19, 42 and 97.
+All five seeds pass at both 60 and 65 MHz constraints; the
+tool-reported synchronous Fmax estimates are 69.56, 69.67, 69.99,
+69.50 and 67.20 MHz. These are newer-tool results and do not replace
+the controlled A/B bracket above, which was measured with the pinned
+toolchain for both architectures. No board result is claimed.
+Reproduce with `make synth ARCH=pipelined` then
+`make timing ARCH=pipelined FREQ_MHZ=60 SEED=<seed>`.

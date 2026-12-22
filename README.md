@@ -8,6 +8,8 @@ The results combine RTL simulation, selected targeted formal checks under docume
 
 RGB pixels are converted to grayscale, stored in two line buffers and combined with horizontal history into a 3×3 window. Signed Sobel gradients feed an L1 magnitude calculation, 8-bit clamp, threshold/bypass selection and an elastic output stage. Border pixels are forced to zero. The APB-style register block controls run admission, threshold and bypass, and reports status and frame count.
 
+Blue = datapath, orange = control, green = memory/state, purple = output, grey = external.
+
 ```mermaid
 flowchart LR
     IN["RGB888 stream<br/>SOF and EOL"] --> GRAY["RGB to grayscale"]
@@ -25,6 +27,15 @@ flowchart LR
     OC["Output/drain control"] -.-> ARITH
     APB["APB registers"] -. "Run enable" .-> PC
     APB -. "Threshold and bypass" .-> THR
+    classDef data fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef ctrl fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef mem fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef out fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef ext fill:#f3f4f6,stroke:#6b7280,color:#111827
+    class IN,OUT ext
+    class GRAY,WIN,SOBEL,MAG,THR data
+    class LB,ARITH,EL mem
+    class PC,OC,APB ctrl
 ```
 
 Architecture A connects the Sobel gradients directly to the magnitude and threshold path. B inserts one 28-bit elastic token after Gx/Gy; it carries the gradients, border flag, SOF/EOL and final-token metadata together. Backpressure propagates through the ready/valid stages. A transfer occurs only when `valid` and `ready` are both asserted. SOF is `tuser`; EOL is `tlast`.

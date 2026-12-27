@@ -34,7 +34,7 @@ def route_result(architecture, frequency_mhz, cache, rows):
     )
     status_path = output_dir / "status.txt"
     status = status_path.read_text() if status_path.exists() else ""
-    route_passed = "ROUTE_STATUS=PASS" in status
+    route_passed = result.returncode == 0 and "ROUTE_STATUS=PASS" in status
     summary_path = output_dir / "summary.json"
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
     clocks = summary.get("clocks", [])

@@ -35,8 +35,14 @@ def load_frequency_search(path):
 def summarize_frequency_search(rows):
     clean = [row for row in rows if row["timing_status"] == "PASS"]
     failing = [row for row in rows if row["timing_status"] == "FAIL"]
+    if not clean or not failing:
+        raise ValueError("frequency search needs both clean and failing rows")
     highest_clean = max(int(row["target_mhz"]) for row in clean)
     lowest_fail = min(int(row["target_mhz"]) for row in failing)
+    if highest_clean >= lowest_fail:
+        raise ValueError(
+            f"inconsistent frequency bracket: clean {highest_clean} MHz "
+            f">= failing {lowest_fail} MHz")
     return {
         "tested": rows,
         "highest_clean": highest_clean,

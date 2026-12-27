@@ -77,3 +77,15 @@ async def deterministic_random_gradient_pairs_match_oracle(dut):
         gx = rng.randint(MIN_GRADIENT, MAX_GRADIENT)
         gy = rng.randint(MIN_GRADIENT, MAX_GRADIENT)
         await check_values(dut, gx, gy, context=f"random vector={vector_index}")
+
+
+@cocotb.test()
+async def out_of_contract_inputs_saturate_not_wrap(dut):
+    # Regression: -2048 used to produce magnitude 0.
+    for gx, gy, expected in ((-2048, 0, (2047, 255)), (2047, 2047, (2047, 255)),
+                             (-2048, -2048, (2047, 255)), (1500, 0, (1500, 255))):
+        dut.gx_i.value = signed12_raw(gx)
+        dut.gy_i.value = signed12_raw(gy)
+        await settle()
+        actual = (int(dut.magnitude_o.value), int(dut.magnitude_clamped_o.value))
+        assert actual == expected, f"gx={gx} gy={gy} expected={expected} actual={actual}"

@@ -20,6 +20,7 @@ export OSS_CAD_SUITE_ROOT="${OSS_CAD_SUITE_ROOT:-$HOME/.local/share/from-rtl-to-
 export PATH="$OSS_CAD_SUITE_ROOT/bin:$PATH"
 OUT="$BUILD/route/freq-${FREQ}MHz-seed-${SEED}"
 mkdir -p "$OUT"
+rm -f "$OUT/status.txt" "$OUT/summary.json" "$OUT/nextpnr-report.json"
 set +e
 nextpnr-ecp5 --45k --package CABGA381 --speed 6 \
   --json "$BUILD/netlist.json" --freq "$FREQ" --seed "$SEED" \

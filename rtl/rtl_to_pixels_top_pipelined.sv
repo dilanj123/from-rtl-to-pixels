@@ -6,6 +6,9 @@ module rtl_to_pixels_top_pipelined #(
     output logic m_tuser,output logic m_tlast,input logic psel,input logic penable,input logic pwrite,
     input logic [7:0] paddr,input logic [31:0] pwdata,output logic [31:0] prdata,output logic pready,output logic pslverr
 );
+    if (IMG_WIDTH < 3 || IMG_HEIGHT < 3) begin : gen_dimension_check
+        $error("IMG_WIDTH and IMG_HEIGHT must both be at least 3");
+    end
     localparam int ROW_W=$clog2(IMG_HEIGHT); localparam int COL_W=$clog2(IMG_WIDTH);
     localparam logic [COL_W-1:0] LAST_COL=COL_W'(IMG_WIDTH-1);
     logic run_enable; logic [7:0] threshold_active; logic bypass_threshold_active;

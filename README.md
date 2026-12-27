@@ -93,6 +93,7 @@ With `OSS_CAD_SUITE_ROOT` configured, run selected formal checks and the impleme
 
 ## Limitations
 
+- The routed timing/resource table predates a magnitude-clamp saturation fix for out-of-contract 12-bit gradients (in-contract Sobel results are unchanged); rerun synthesis/route before quoting those numbers for current RTL.
 - Timing is a seed-1 virtual ECP5 result. No FPGA board, physical throughput measurement or statistically robust Fmax search is claimed.
 - The measured 35/40 MHz and 60/65 MHz values are clean/failing constraint brackets. They are distinct from the 38.8636 MHz and 61.7513 MHz post-route tool-reported achieved-clock values.
 - Dimensions are compile-time parameters. The design has one clock and does not accept a new frame until the previous frame's final output transfers.
